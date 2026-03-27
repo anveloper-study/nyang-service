@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx:*)"
+      "Bash(npx:*)",
+      "mcp__stitch__get_screen"
     ]
   }
 }

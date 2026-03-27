@@ -1,24 +1,90 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #fff8f0;
-  --color-foreground: #2d2d2d;
-  --color-primary: #ff6b35;
-  --color-primary-hover: #ff8c5a;
-  --color-secondary: #6c757d;
-  --color-card: #ffffff;
-  --color-border: #f0e6d8;
-  --color-muted: #8b7355;
-  --color-accent: #ffecd2;
+  /* The Velvet Concierge — Stitch Design System */
+  --color-background: #fdf9f3;
+  --color-foreground: #1c1c18;
+  --color-primary: #8e4e27;
+  --color-primary-hover: #793d18;
+  --color-primary-container: #ffab7d;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #793d18;
+  --color-secondary: #755844;
+  --color-secondary-container: #ffd8be;
+  --color-tertiary: #705d00;
+  --color-tertiary-container: #dfbc2b;
+  --color-surface: #fdf9f3;
+  --color-surface-container: #f1ede7;
+  --color-surface-container-low: #f7f3ed;
+  --color-surface-container-high: #ebe8e2;
+  --color-surface-container-highest: #e6e2dc;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #1c1c18;
+  --color-on-surface-variant: #53433c;
+  --color-outline: #86736a;
+  --color-outline-variant: #d8c2b8;
+  --color-muted: #53433c;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  --font-family-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-family-body: "Be Vietnam Pro", "Pretendard Variable", Pretendard, system-ui, sans-serif;
 }
 
 body {
   background: var(--color-background);
   color: var(--color-foreground);
-  font-family: "Pretendard Variable", Pretendard, -apple-system,
-    BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
-    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji",
-    "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  font-family: var(--font-family-body);
+}
+
+.font-display {
+  font-family: var(--font-family-display);
+}
+
+/* Gradient CTA button */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+  color: var(--color-on-primary);
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  box-shadow: 0 8px 24px rgba(142, 78, 39, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Tonal card — no borders, layered surfaces */
+.card-tonal {
+  background: var(--color-surface-container-lowest);
+  box-shadow: 0 20px 40px rgba(142, 78, 39, 0.06);
+}
+
+/* Glass header */
+.glass-header {
+  background: rgba(253, 249, 243, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Progress bar track */
+.progress-track {
+  background: var(--color-outline-variant);
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+}
+
+/* Scrollbar styling */
+.terms-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.terms-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.terms-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 999px;
 }
 
 @keyframes shake {
@@ -48,4 +114,14 @@ body {
 @keyframes confetti-fall {
   0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
   100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
 }

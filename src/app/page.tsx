@@ -4,28 +4,28 @@ import { useState, useRef, useCallback, useEffect } from "react";
 
 const TERMS = [
   {
-    title: "제1조 (목적)",
+    title: "Article 1: 절대 고양이 권위",
+    subtitle: "Supreme Feline Authority",
     content:
-      "본 약관은 사용자가 고양이님을 진심으로 숭배하고 모시는 것을 목적으로 합니다.",
+      '"사용자(이하 \'가구\'로 칭함)는 고양이가 가정의 유일한 최고 통치자임을 인정합니다. 모든 집사의 행동은 날카로운 한 방 또는 강렬하고 눈을 깜빡이지 않는 응시를 통해 표현되는 고양이의 거부권에 따릅니다."',
   },
   {
-    title: "제2조 (의무사항)",
-    content: `사용자는 다음 사항을 반드시 이행하여야 합니다.
-1. 하루 3회 이상 "고양이 만세"를 외칠 것
-2. 고양이 사진을 볼 때마다 "귀여워"를 발성할 것
-3. 매일 아침 상상 속 고양이에게 인사할 것`,
-  },
-  {
-    title: "제3조 (금지사항)",
-    content: `다음 행위는 엄격히 금지됩니다.
-1. 고양이를 '냥냥이'라 부르지 않는 행위
-2. 하루 10분 이상 고양이 영상을 시청하지 않는 행위
-3. 고양이가 키보드 위에 올라왔을 때 내려놓는 행위`,
-  },
-  {
-    title: "제4조 (위반 시 처벌)",
+    title: "Article 2: 의례적 숭배 의무",
+    subtitle: "Ritualistic Worship",
     content:
-      "위 조항을 위반할 경우, 고양이에게 간식 100개를 바쳐야 하며, 3일간 고양이 앞에서 반성문을 낭독하여야 합니다.",
+      "집사는 하루 최소 3회의 턱 스크래치를 제공해야 합니다. 단, 고양이님이 수용 상태일 때에 한합니다. 이를 위반할 경우 야간 줌미 공격이 발동됩니다.",
+  },
+  {
+    title: "Article 3: 습식 사료 명령",
+    subtitle: "The Wet Food Mandate",
+    content:
+      "고급 간식은 사치가 아닌 기본 고양이 권리입니다. 현재 낮잠 상태나 시간에 관계없이 요구 즉시 제공되어야 합니다. 프리미엄 연어 간식이 협상의 기본 화폐입니다.",
+  },
+  {
+    title: "Article 4: 위반 시 처벌",
+    subtitle: "Penalty Clause",
+    content:
+      "위 조항을 위반할 경우, 고양이에게 간식 100개를 바쳐야 하며, 3일간 고양이 앞에서 반성문을 낭독하여야 합니다. 키보드 위 점거 시 절대 내려놓을 수 없습니다.",
   },
 ];
 
@@ -107,103 +107,183 @@ export default function HomePage() {
     return <CompletePage showConfetti={showConfetti} />;
   }
 
-  return (
-    <main className="flex-1 flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-lg">
-        <header className="text-center mb-8">
-          <div className="text-6xl mb-4 animate-[float_3s_ease-in-out_infinite]">
-            🐱
-          </div>
-          <h1 className="text-2xl font-bold text-foreground">
-            냥냥 서비스 약관동의
-          </h1>
-          <p className="text-muted text-sm mt-2">
-            고양이 숭배 약관 · 단계 {stage}/3
-          </p>
-        </header>
+  const progressPercent = (stage / 3) * 100;
 
-        <div className="bg-card rounded-2xl border border-border shadow-sm p-6 mb-6">
-          <div className="space-y-6 max-h-80 overflow-y-auto pr-2">
-            {TERMS.map((term, i) => (
-              <div key={i}>
-                <h3 className="font-semibold text-foreground mb-1">
-                  {term.title}
-                </h3>
-                <p className="text-sm text-muted whitespace-pre-line leading-relaxed">
-                  {term.content}
+  return (
+    <main className="flex-1 flex flex-col min-h-screen">
+      {/* Glass Header */}
+      <header className="glass-header sticky top-0 z-10 px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-xl">🐾</span>
+          <span className="font-display text-sm font-semibold tracking-wide text-primary">
+            The Velvet Concierge
+          </span>
+        </div>
+        <div className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+          <span className="text-sm">🐱</span>
+        </div>
+      </header>
+
+      {/* Content */}
+      <div className="flex-1 flex flex-col items-center px-4 py-8 sm:px-6 lg:px-8">
+        <div className="w-full max-w-2xl">
+          {/* Step Indicator + Progress */}
+          <div className="flex items-center justify-between mb-3">
+            <p className="font-display text-xs font-semibold tracking-widest uppercase text-primary">
+              Step {stage.toString().padStart(2, "0")} of 03
+            </p>
+            <p className="text-xs text-muted">
+              {stage === 1
+                ? "Legally Binding Purrs"
+                : stage === 2
+                  ? "The Persistence Test"
+                  : "Final Surrender"}
+            </p>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="progress-track h-1.5 rounded-full mb-10 overflow-hidden">
+            <div
+              className="progress-fill h-full rounded-full transition-all duration-700 ease-out"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+
+          {/* Main Headline */}
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-on-surface leading-tight mb-2">
+            {stage === 1 && "Service Covenants"}
+            {stage === 2 && "Do You Solemnly Swear?"}
+            {stage === 3 && "The Final Clause"}
+          </h1>
+          <p className="text-on-surface-variant text-sm mb-8">
+            {stage === 1 &&
+              "고양이 집사 서비스의 법적 구속력 있는 약관을 검토해주세요"}
+            {stage === 2 &&
+              "진심으로 동의하시는 건가요? 고양이님이 확인 중입니다"}
+            {stage === 3 && "마지막 조항입니다. 돌이킬 수 없습니다"}
+          </p>
+
+          {/* Terms Card — Tonal layering, no borders */}
+          <div className="card-tonal rounded-3xl p-8 mb-8">
+            <div className="terms-scroll space-y-8 max-h-96 overflow-y-auto pr-2">
+              {TERMS.map((term, i) => (
+                <article
+                  key={i}
+                  className="animate-[fade-in-up_0.5s_ease-out_both]"
+                  style={{ animationDelay: `${i * 0.1}s` }}
+                >
+                  <div className="flex items-baseline gap-3 mb-2">
+                    <span className="shrink-0 w-7 h-7 rounded-full bg-primary-container/40 flex items-center justify-center text-xs font-semibold text-primary">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-display font-bold text-on-surface">
+                        {term.title}
+                      </h3>
+                      <p className="text-xs text-muted italic">
+                        {term.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="ml-10">
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      {term.content}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Stage Indicator Dots */}
+          <StageIndicator stage={stage} />
+
+          {/* Action Area */}
+          <div
+            ref={containerRef}
+            className="relative flex flex-col items-center gap-4 min-h-28"
+          >
+            {stage === 2 && (
+              <div className="text-center mb-2 animate-[fade-in-up_0.3s_ease-out]">
+                <span className="inline-flex w-10 h-10 rounded-full bg-surface-container items-center justify-center text-lg mb-2">
+                  🐾
+                </span>
+                <p className="font-display font-semibold text-on-surface">
+                  정말로 맹세하시겠습니까?
+                </p>
+                <p className="text-xs text-muted mt-1">
+                  아래 버튼을 눌러 간식 배달원의 막중한 책임을 수락하세요
                 </p>
               </div>
-            ))}
+            )}
+
+            <div className="flex items-center justify-center gap-4">
+              <button
+                onClick={handleReject}
+                className="px-6 py-3 rounded-full bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors cursor-pointer"
+              >
+                거부합니다
+              </button>
+
+              <button
+                ref={buttonRef}
+                onMouseEnter={handleAgreeHover}
+                onClick={handleAgreeClick}
+                style={
+                  stage === 1
+                    ? {
+                        transform: `translate(${agreePosition.x}px, ${agreePosition.y}px)`,
+                        transition: isEscaping
+                          ? "transform 0.2s ease-out"
+                          : "none",
+                      }
+                    : stage === 3 && isShrinking
+                      ? { animation: "shrink 0.8s ease-in forwards" }
+                      : undefined
+                }
+                className={`btn-gradient px-8 py-3 rounded-full text-sm font-semibold cursor-pointer ${
+                  isEscaping ? "animate-[shake_0.3s_ease-in-out]" : ""
+                }`}
+              >
+                {stage === 2 ? STAGE_2_TEXTS[textIndex] : "동의합니다"}
+              </button>
+            </div>
+
+            {stage === 2 && (
+              <p className="text-xs text-muted mt-1 animate-[pulse-soft_2s_infinite]">
+                고양이에게 먼저 상의해야 합니다
+              </p>
+            )}
           </div>
+
+          {stage === 1 && attemptCount > 0 && (
+            <p className="text-center text-xs text-muted mt-4">
+              🐾 시도 횟수: {attemptCount}/5
+            </p>
+          )}
         </div>
-
-        <p className="text-center text-sm text-muted mb-4">
-          👇 약관을 끝까지 읽어주세요 👇
-        </p>
-
-        <StageIndicator stage={stage} />
-
-        <div
-          ref={containerRef}
-          className="relative flex justify-center gap-4 min-h-24 items-center"
-        >
-          <button
-            onClick={handleReject}
-            className="px-6 py-3 rounded-xl border border-border text-muted hover:bg-accent transition-colors cursor-pointer"
-          >
-            거부합니다
-          </button>
-
-          <button
-            ref={buttonRef}
-            onMouseEnter={handleAgreeHover}
-            onClick={handleAgreeClick}
-            style={
-              stage === 1
-                ? {
-                    transform: `translate(${agreePosition.x}px, ${agreePosition.y}px)`,
-                    transition: isEscaping
-                      ? "transform 0.2s ease-out"
-                      : "none",
-                  }
-                : stage === 3 && isShrinking
-                  ? { animation: "shrink 0.8s ease-in forwards" }
-                  : undefined
-            }
-            className={`px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-hover transition-colors cursor-pointer ${
-              isEscaping ? "animate-[shake_0.3s_ease-in-out]" : ""
-            }`}
-          >
-            {stage === 2 ? STAGE_2_TEXTS[textIndex] : "동의합니다"}
-          </button>
-        </div>
-
-        {stage === 1 && attemptCount > 0 && (
-          <p className="text-center text-xs text-muted mt-3">
-            시도 횟수: {attemptCount}/5 🐾
-          </p>
-        )}
-
-        <footer className="text-center mt-8 text-xs text-muted">
-          © 2025 냥냥 서비스 · 만우절 특별판 🐱
-        </footer>
       </div>
+
+      {/* Footer */}
+      <footer className="text-center py-6 text-xs text-muted">
+        The Velvet Concierge · 만우절 특별판 🐱
+      </footer>
     </main>
   );
 }
 
 function StageIndicator({ stage }: { stage: number }) {
   return (
-    <div className="flex justify-center gap-2 mb-6">
+    <div className="flex justify-center gap-2.5 mb-8">
       {[1, 2, 3].map((s) => (
         <div
           key={s}
-          className={`w-2.5 h-2.5 rounded-full transition-colors ${
+          className={`h-2 rounded-full transition-all duration-500 ${
             s === stage
-              ? "bg-primary"
+              ? "w-8 bg-linear-to-r from-primary to-primary-container"
               : s < stage
-                ? "bg-primary/40"
-                : "bg-border"
+                ? "w-2 bg-primary/40"
+                : "w-2 bg-surface-container-high"
           }`}
         />
       ))}
@@ -219,12 +299,12 @@ function CompletePage({ showConfetti }: { showConfetti: boolean }) {
   useEffect(() => {
     if (showConfetti) {
       const colors = [
-        "#ff6b35",
-        "#ffd700",
-        "#ff69b4",
-        "#00bcd4",
-        "#8bc34a",
-        "#e91e63",
+        "#8e4e27",
+        "#ffab7d",
+        "#dfbc2b",
+        "#ffd8be",
+        "#755844",
+        "#705d00",
       ];
       const pieces = Array.from({ length: 30 }, (_, i) => ({
         id: i,
@@ -237,12 +317,26 @@ function CompletePage({ showConfetti }: { showConfetti: boolean }) {
   }, [showConfetti]);
 
   return (
-    <main className="flex-1 flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <main className="flex-1 flex flex-col min-h-screen">
+      {/* Glass Header */}
+      <header className="glass-header sticky top-0 z-10 px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-xl">🐾</span>
+          <span className="font-display text-sm font-semibold tracking-wide text-primary">
+            The Velvet Concierge
+          </span>
+        </div>
+        <div className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+          <span className="text-sm">🐱</span>
+        </div>
+      </header>
+
+      {/* Confetti */}
       {showConfetti &&
         confettiPieces.map((piece) => (
           <div
             key={piece.id}
-            className="fixed w-3 h-3 rounded-sm"
+            className="fixed w-3 h-3 rounded-sm z-50"
             style={{
               left: `${piece.left}%`,
               top: "-20px",
@@ -252,27 +346,31 @@ function CompletePage({ showConfetti }: { showConfetti: boolean }) {
           />
         ))}
 
-      <div className="text-center">
-        <div className="text-8xl mb-6">😿</div>
-        <h1 className="text-2xl font-bold text-foreground mb-3">
-          동의 버튼이 사라졌습니다
-        </h1>
-        <p className="text-muted mb-2">
-          고양이님이 당신의 동의를 거부하셨습니다.
-        </p>
-        <p className="text-muted text-sm mb-8">
-          사실 처음부터 동의할 수 없었습니다. 만우절이니까요! 🎉
-        </p>
-        <button
-          onClick={() => window.location.reload()}
-          className="px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-hover transition-colors cursor-pointer"
-        >
-          다시 도전하기 🐱
-        </button>
+      {/* Content */}
+      <div className="flex-1 flex flex-col items-center justify-center px-4 relative">
+        <div className="card-tonal rounded-3xl p-12 text-center max-w-md animate-[fade-in-up_0.6s_ease-out]">
+          <div className="text-7xl mb-6">😿</div>
+          <h1 className="font-display text-2xl font-bold text-on-surface mb-3">
+            동의 버튼이 사라졌습니다
+          </h1>
+          <p className="text-on-surface-variant mb-2">
+            고양이님이 당신의 동의를 거부하셨습니다.
+          </p>
+          <p className="text-muted text-sm mb-10">
+            사실 처음부터 동의할 수 없었습니다. 만우절이니까요! 🎉
+          </p>
+          <button
+            onClick={() => window.location.reload()}
+            className="btn-gradient px-8 py-3.5 rounded-full font-semibold cursor-pointer text-sm"
+          >
+            다시 도전하기 🐱
+          </button>
+        </div>
       </div>
 
-      <footer className="absolute bottom-4 text-xs text-muted">
-        © 2025 냥냥 서비스 · 만우절 특별판 🐱
+      {/* Footer */}
+      <footer className="text-center py-6 text-xs text-muted">
+        The Velvet Concierge · 만우절 특별판 🐱
       </footer>
     </main>
   );
